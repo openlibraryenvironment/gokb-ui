@@ -203,6 +203,7 @@
                     v-model="packageItem.startYear"
                     :label="showEndYearField ? $t('component.package.startYear.label') : $t('component.package.singleYear.label')"
                     :rules="dateRules"
+                    :disabled="isReadonly"
                     class="d-inline-block"
                     width="200px"
                     dense
@@ -213,6 +214,7 @@
                     v-model="packageItem.endYear"
                     :label="$t('component.package.endYear.label')"
                     :rules="endDateRules"
+                    :disabled="isReadonly"
                     class="d-inline-block ml-3"
                     width="200px"
                     dense
