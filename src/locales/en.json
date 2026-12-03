@@ -479,6 +479,7 @@
       "tabsCountRow": "This line contains {0} columns instead of {1} columns, as defined by the headings!",
       "missingVal": "Missing value in column '{0}'!",
       "missingCols": "Missing column: {0}",
+      "invalidCols": "Invalid column: {0}",
       "correctedVal": "Value '{0}' will be automatically replaced by '{1}'",
       "replacementChars": "This file contains the illegal character '�', which points to a failed conversion to UTF-8.",
       "replacementCharsRow": "This line contains the illegal character '�', which points to a failed conversion to UTF-8.",
@@ -513,6 +514,9 @@
       },
       "skipped": {
         "noFileForAYear": "No KBART file has been found for one complete yearly cycle. Please consider disabling the automated update if this package is not expected to change any more."
+      },
+      "version": {
+        "phase3": "The file contains columns of KBART Phase III that are not suppported yet."
       }
     },
     "processing": {

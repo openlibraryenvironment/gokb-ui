@@ -478,7 +478,8 @@
       "tabsCountFile": "Diese Datei enthält Datenzeilen mit einer vom Datei-Header abweichenden Anzahl von Spalten!",
       "tabsCountRow": "Diese Zeile enthält {0} Spalten anstatt dem Datei-Header entsprechend {1} Spalten!",
       "missingVal": "Fehlender Wert in Spalte '{0}'!",
-      "missingCols": "Fehlende Spalte: {0}",
+      "missingCols": "Fehlende Spalten: {0}",
+      "invalidCols": "Unzulässige Spalten: {0}",
       "correctedVal": "Wert '{0}' wird automatisch durch '{1}' ersetzt werden.",
       "replacementChars": "Die Datei enthält das ungültige Zeichen '�', welches auf eine fehlerhafte Konvertierung nach UTF-8 hinweist.",
       "replacementCharsRow": "Die Spalte {0} enthält das ungültige Zeichen '�', welches auf eine fehlerhafte Konvertierung nach UTF-8 hinweist.",
@@ -513,6 +514,9 @@
       },
       "skipped": {
         "noFileForAYear": "Für den gesamten jährlichen Zyklus konnte keine KBART-Datei gefunden werden. Bitte überprüfen Sie, ob das automatische Update weiterhin benötigt wird."
+      },
+      "version": {
+        "phase3": "Die KBART-Datei enthält in Phase III eingeführte Spalten, die derzeit nicht unterstützt werden."
       }
     },
     "processing": {

@@ -136,9 +136,7 @@
 <script>
 import baseComponent from '@/shared/components/base-component'
 import kbartServices from '@/shared/services/kbart-services'
-import exportServices from '@/shared/services/export-services'
-import GokbExportValidatorResults
-  from "../shared/components/complex/gokb-export-validator-results/gokb-export-validator-results.vue";
+import GokbExportValidatorResults from "@/shared/components/complex/gokb-export-validator-results"
 
 export default {
   name: 'KbartValidatorView',
@@ -153,6 +151,7 @@ export default {
       loadedFile: {
         errors: {
           missingColumns: [],
+          invalidColumns: [],
           single: [],
           type: {}
         },
@@ -204,6 +203,7 @@ export default {
       this.completion = 0
       this.loadedFile.rows = { total: 0, warning: 0, error: 0 }
       this.loadedFile.errors.missingColumns = []
+      this.loadedFile.errors.invalidColumns = []
       this.loadedFile.errors.single = []
       this.loadedFile.errors.type = {}
       this.loadedFile.warnings.missingColumns = []

@@ -3,7 +3,7 @@
     :sub-title="$t('header.results')"
   >
     <v-row
-      v-if="validatorResult.errors.missingColumns.length > 0"
+      v-if="validatorResult.errors.missingColumns.length > 0 || validatorResult.errors.invalidColumns.length > 0 "
       class="pa-4"
     >
       <v-col>
@@ -16,10 +16,22 @@
             {{ $t('kbart.errors.missingCols' ) + ' ' + er }}
           </li>
         </ul>
+        <ul>
+          <li
+            v-for="er in validatorResult.errors.invalidColumns"
+            :key="er"
+            class="ml-4">
+            {{ $t('kbart.errors.invalidCols' ) + ' ' + er }}
+          </li>
+        </ul>
       </v-col>
 
       <v-col>
-        <v-alert type="error" v-if="!hideAlerts">
+        <v-alert type="error" v-if="!hideAlerts && validatorResult.errors.invalidColumns.length > 0">
+          {{ $t('kbart.errors.version.phase3' ) }}
+        </v-alert>
+
+        <v-alert type="error" v-else-if="!hideAlerts">
           {{ $t('kbart.validator.alert.error' ) }}
         </v-alert>
       </v-col>
@@ -209,11 +221,12 @@
         ]
       },
       showRowResults() {
-        return (this.validatorResult.errors.missingColumns.length === 0)
+        return (this.validatorResult.errors.missingColumns.length === 0 || this.validatorResult.errors.invalidColumns.length === 0)
       },
       exportableDataExists() {
         return (this.validatorResult.errors.missingColumns.length > 0 || this.validatorResult.warnings.missingColumns.length > 0
-          || this.validatorResult.warnings.single?.length > 0 || this.validatorResult.errors.single?.length > 0)
+          || this.validatorResult.warnings.single?.length > 0 || this.validatorResult.errors.single?.length > 0
+          || this.validatorResult.errors.invalidColumns.length > 0)
       }
     },
     watch: {
@@ -289,6 +302,15 @@
           mc.type = that.$i18n.t('kbart.processing.error.structure', 1)
           structureErrors.push(mc)
         })
+        this.validatorResult.errors.invalidColumns.forEach(function(se) {
+          let mc = {}
+          mc.column = se
+          mc.row = 'n.a.'
+          mc.reason = that.$i18n.t('kbart.errors.invalidCols')
+          mc.type = that.$i18n.t('kbart.processing.error.structure', 1)
+          structureErrors.push(mc)
+        })
+
         allResults.push(...structureErrors)
 
         let warnings = this.validatorResult.warnings.single
