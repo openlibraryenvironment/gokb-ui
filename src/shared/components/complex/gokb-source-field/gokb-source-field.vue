@@ -24,7 +24,7 @@
       <v-col cols="3">
         <gokb-webendpoint-field
           v-model="item.webEndpoint"
-          filter-by-protocol="FTP"
+          :filter-by-protocol="item.transferMethod.value"
           :label="$t('component.source.endpointConfiguration.label')"
           width="100%"
           return-object
@@ -336,7 +336,8 @@
       },
       'item.transferMethod': {
         handler(val) {
-          if (!!val && (this.item?.transferMethod?.value === 'FTP' || this.item?.transferMethod?.name === 'FTP')) {
+          if (!!val && (this.item?.transferMethod?.value === 'FTP' || this.item?.transferMethod?.name === 'FTP' ||
+            this.item?.transferMethod?.value === 'SFTP' || this.item?.transferMethod?.name === 'SFTP')) {
             this.isFTPTransfer = true
           }
           else {
@@ -371,7 +372,7 @@
         this.fetchDefaultNamespace()
       }
 
-      if (this.item?.transferMethod?.value === 'FTP') {
+      if (this.item?.transferMethod?.value === 'FTP' || this.item?.transferMethod?.value === 'SFTP') {
         this.isFTPTransfer = true
       }
 
@@ -454,7 +455,8 @@
             this.item.transferMethod = result.data.transferMethod
             this.item.webEndpoint = result.data.webEndpoint
 
-            if (this.item.transferMethod?.value === 'FTP' || this.item.transferMethod?.name === 'FTP') {
+            if (this.item.transferMethod?.value === 'FTP' || this.item.transferMethod?.name === 'FTP' ||
+              this.item?.transferMethod?.value === 'SFTP' || this.item?.transferMethod?.name === 'SFTP') {
               this.isFTPTransfer = true
 
               if(!!result.data.webEndpoint?.id) {

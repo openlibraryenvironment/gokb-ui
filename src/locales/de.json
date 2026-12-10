@@ -1960,6 +1960,9 @@
         },
         "FTP": {
           "label": "FTP"
+        },
+        "SFTP": {
+          "label": "SFTP"
         }
       },
       "endpointConfiguration": {
